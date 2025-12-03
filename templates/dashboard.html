@@ -1,0 +1,173 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+  <h1 class="title-glow">Dashboard</h1>
+
+  <div class="form-add-container">
+    <form method="POST" action="{{ url_for('add_cliente') }}" class="futuristic-form">
+
+      <div class="input-group floating">
+        <input type="text" name="nombre" required>
+        <label>Nombre del cliente</label>
+      </div>
+
+      <div class="input-group floating">
+        <input type="email" name="correo" required>
+        <label>Correo del cliente</label>
+      </div>
+
+      <div class="input-group floating">
+        <input type="text" name="telefono">
+        <label>Teléfono (opcional)</label>
+      </div>
+
+      <div style="flex-basis:100%;"></div>
+
+      <button type="submit" class="btn-neon-large btn-with-particles">Agregar Cliente</button>
+    </form>
+
+    <input type="text" id="search" class="search-bar" placeholder="Buscar clientes..." onkeyup="searchClientes()" />
+  </div>
+
+  <div class="clientes-list" id="clientes-list">
+    {% for cliente in clientes %}
+    <div class="neon-card cliente-card" data-id="{{ cliente.id }}">
+      <div class="cliente-info">
+        <h3>{{ cliente.nombre }}</h3>
+        <p>{{ cliente.correo }}</p>
+        <p>{{ cliente.telefono or 'No disponible' }}</p>
+      </div>
+
+      <div class="cliente-actions">
+        <a href="{{ url_for('edit_cliente', id=cliente.id) }}" class="btn-edit btn-with-particles">Editar</a>
+
+        <!-- form tradicional de borrado como fallback -->
+        <form method="POST" action="{{ url_for('delete_cliente', id=cliente.id) }}" class="delete-form" style="display:inline;">
+          <button type="submit" class="btn-delete btn-with-particles">Eliminar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL DE EDICIÓN -->
+<div id="editModal" class="modal-bg">
+  <div class="modal-content">
+
+    <h2 class="modal-title">Editar Cliente</h2>
+
+    <form action="" method="POST" id="editForm">
+
+      <div class="input-group">
+        <input type="text" name="nombre" id="edit_nombre" required placeholder=" ">
+        <label>Nombre</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" name="correo" id="edit_correo" required placeholder=" ">
+        <label>Correo</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="telefono" id="edit_telefono" required placeholder=" ">
+        <label>Teléfono</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="direccion" id="edit_direccion" required placeholder=" ">
+        <label>Dirección</label>
+      </div>
+
+      <div class="input-group">
+        <input type="text" name="servicio" id="edit_servicio" required placeholder=" ">
+        <label>Servicio</label>
+      </div>
+
+      <div class="input-group">
+        <select name="estado" id="edit_estado" required>
+          <option value=""></option>
+          <option value="Activo">Activo</option>
+          <option value="Inactivo">Inactivo</option>
+        </select>
+        <label>Estado</label>
+      </div>
+
+      <button type="submit" class="btn-neon-large">Guardar cambios</button>
+    </form>
+
+    <button onclick="closeModal()" class="btn-cerrar-modal">Cerrar</button>
+
+  </div>
+</div>
+
+    {% endfor %}
+  </div>
+
+  
+
+</div>
+
+<script>
+
+    function openEditModal(id, nombre, correo, telefono, direccion, servicio, estado) {
+    document.getElementById("edit_nombre").value = nombre;
+    document.getElementById("edit_correo").value = correo;
+    document.getElementById("edit_telefono").value = telefono;
+    document.getElementById("edit_direccion").value = direccion;
+    document.getElementById("edit_servicio").value = servicio;
+    document.getElementById("edit_estado").value = estado;
+
+    document.getElementById("editForm").action = "/editar_cliente/" + id;
+
+    document.getElementById("editModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("editModal").style.display = "none";
+}
+  // búsqueda
+  function searchClientes() {
+    let input = document.getElementById('search').value.toLowerCase();
+    let cards = document.querySelectorAll('.cliente-card');
+    cards.forEach(card => {
+      let name = card.querySelector('h3').textContent.toLowerCase();
+      card.style.display = name.includes(input) ? '' : 'none';
+    });
+  }
+
+  // delete via fetch for better UX (progressive enhancement)
+  document.addEventListener('submit', function(e) {
+    const f = e.target;
+    if (f.classList.contains('delete-form')) {
+      // interceptar para intentar fetch
+      e.preventDefault();
+      if (!confirm("¿Seguro que deseas eliminar este cliente?")) return;
+      const action = f.getAttribute('action');
+      fetch(action, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' } // para que el servidor devuelva JSON
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.ok) {
+          const card = f.closest('.cliente-card');
+          if (card) {
+            card.style.transition = "opacity .28s, transform .28s";
+            card.style.opacity = 0;
+            card.style.transform = "translateY(18px)";
+            setTimeout(()=> card.remove(), 300);
+          } else {
+            window.location.reload();
+          }
+        } else {
+          alert(data.error || "No se pudo eliminar.");
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        // fallback: submit normal
+        f.submit();
+      });
+    }
+  });
+</script>
+{% endblock %}

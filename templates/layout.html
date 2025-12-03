@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CRM - Panel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-glow">CR<span>M</span></div>
+      <div class="sub">Gestor de Clientes</div>
+    </div>
+    <nav class="nav">
+      <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+      {% if current_user.is_authenticated and current_user.role == 'admin' %}
+      <a href="{{ url_for('register') }}" class="nav-link">Crear usuario</a>
+      <a href="{{ url_for('export_csv') }}" class="nav-link">Exportar CSV</a>
+      {% endif %}
+      {% if current_user.is_authenticated %}
+      <a href="{{ url_for('logout') }}" class="nav-link btn-logout">Cerrar sesión</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

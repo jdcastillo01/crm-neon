@@ -1,0 +1,152 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div id="ultra-loader" class="ultra-loader-container">
+
+    <!-- Partículas -->
+    <div class="particles-container"></div>
+
+    <!-- Logo holográfico 3D -->
+    <div class="holo-logo">
+        <span>NEON CRM</span>
+    </div>
+
+    <!-- Anillo neon -->
+    <div class="ultra-ring"></div>
+
+    <!-- Núcleo energético -->
+    <div class="ultra-core"></div>
+
+    <!-- Glitch overlay -->
+    <div class="glitch-overlay"></div>
+
+</div>
+<!-- 🔥 ULTRA EXTREME INTRO EFFECTS -->
+<div id="extreme-intro">
+
+  <!-- Laser Sweep -->
+  <div class="laser"></div>
+
+  <!-- Digital Distortion -->
+  <div class="distortion"></div>
+
+  <!-- Wormhole -->
+  <div class="wormhole"></div>
+
+  <!-- Energy Pulse -->
+  <div class="energy-pulse"></div>
+
+</div>
+
+
+<div class="login-hero">
+  <div class="aureola"></div>
+
+  <div class="login-container">
+    <form method="POST" class="login-form">
+      <h2>Iniciar sesión</h2>
+
+      <div class="input-group floating">
+        <input type="text" name="username" required placeholder=" ">
+        <label>Usuario</label>
+      </div>
+
+      <div class="input-group floating">
+        <input type="password" name="password" required placeholder=" ">
+        <label>Contraseña</label>
+      </div>
+
+      <button type="submit" class="btn-neon btn-with-particles">Ingresar</button>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flash-container">
+            {% for category, message in messages %}
+              <li class="flash {{ category }}">{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+    </form>
+  </div>
+</div>
+
+<script>
+window.addEventListener("load", () => {
+
+  // GENERAR PARTÍCULAS (100 partículas animadas)
+  const container = document.querySelector(".particles-container");
+  for (let i = 0; i < 100; i++) {
+    let particle = document.createElement("div");
+    particle.classList.add("particle");
+
+    let size = Math.random() * 4 + 2;
+    let posX = Math.random() * 100;
+    let posY = Math.random() * 100;
+    let delay = Math.random() * 5;
+
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+    particle.style.left = posX + "%";
+    particle.style.top = posY + "%";
+    particle.style.animationDelay = delay + "s";
+
+    container.appendChild(particle);
+  }
+
+  // QUITAR EL LOADER DESPUÉS DE 2.5s
+  setTimeout(() => {
+    const loader = document.getElementById("ultra-loader");
+    loader.classList.add("fade-out-ultra");
+    setTimeout(() => loader.style.display = "none", 1200);
+  }, 4500);
+
+});
+window.addEventListener("load", () => {
+
+  const extreme = document.getElementById("extreme-intro");
+
+  // 🔥 DESAPARECER DESPUÉS DE TODO EL SHOW
+  setTimeout(() => {
+    extreme.style.transition = "opacity 1s ease-out, filter 1.2s ease-out";
+    extreme.style.opacity = "0";
+    extreme.style.filter = "blur(20px)";
+
+    // 💥 EFECTO EXPLOSIÓN DE PARTÍCULAS FINAL
+    for (let i = 0; i < 40; i++) {
+      let spark = document.createElement("div");
+      spark.classList.add("final-spark");
+      spark.style.left = "50%";
+      spark.style.top = "50%";
+      document.body.appendChild(spark);
+
+      let angle = Math.random() * 360;
+      let distance = Math.random() * 180 + 80;
+
+      spark.animate([
+        { transform: "translate(0,0) scale(1)", opacity: 1 },
+        { transform: `translate(${distance * Math.cos(angle)}px, ${distance * Math.sin(angle)}px) scale(0.2)`, opacity: 0 }
+      ], {
+        duration: 900,
+        easing: "ease-out",
+        fill: "forwards"
+      });
+
+      setTimeout(() => spark.remove(), 900);
+    }
+
+    setTimeout(() => extreme.remove(), 1500);
+
+  }, 2900);
+
+});
+// 🚫 DESACTIVAR SCROLL DURANTE LA ANIMACIÓN
+document.body.classList.add("no-scroll");
+
+// Cuando la animación termine, vuelve a activar scroll
+// mismo tiempo que dura tu intro (ajusta si cambias la animación)
+
+</script>
+
+
+{% endblock %}

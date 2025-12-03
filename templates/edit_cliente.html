@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="edit-container" style="padding:40px;">
+  <h2 class="title-glow">Editar Cliente</h2>
+
+  <form method="POST" class="futuristic-form" style="max-width:820px;">
+    <div class="input-group floating" style="flex:1 1 48%;">
+      <input type="text" name="nombre" value="{{ cliente.nombre }}" required>
+      <label>Nombre</label>
+    </div>
+
+    <div class="input-group floating" style="flex:1 1 48%;">
+      <input type="email" name="correo" value="{{ cliente.correo }}" required>
+      <label>Correo</label>
+    </div>
+
+    <div class="input-group floating" style="flex:1 1 48%; margin-top:10px;">
+      <input type="text" name="telefono" value="{{ cliente.telefono or '' }}">
+      <label>Teléfono</label>
+    </div>
+
+    <div style="width:100%; margin-top:18px;">
+      <button type="submit" class="btn-neon-large" style="max-width:240px;">Guardar cambios</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-ghost" style="margin-left:12px; padding:12px 16px; border-radius:10px;">Cancelar</a>
+    </div>
+  </form>
+
+</div>
+{% endblock %}

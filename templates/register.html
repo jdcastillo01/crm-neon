@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="register-container">
+  <h2 class="title-glow">Crear Usuario</h2>
+
+  <form method="POST" class="futuristic-form" style="max-width:720px;">
+    <div class="input-group floating">
+      <input type="text" name="username" required placeholder=" ">
+      <label>Usuario</label>
+    </div>
+
+    <div class="input-group floating">
+      <input type="password" name="password" required placeholder=" ">
+      <label>Contraseña</label>
+    </div>
+
+    <div class="input-group floating">
+      <input type="email" name="email" placeholder=" ">
+      <label>Correo (opcional)</label>
+    </div>
+
+    <div class="input-group floating">
+      <input type="text" name="telefono" placeholder=" ">
+      <label>Teléfono (opcional)</label>
+    </div>
+
+    <div class="input-group floating">
+      <select name="role" required>
+        <option value="user">Usuario</option>
+        <option value="admin">Administrador</option>
+      </select>
+      <label>Rol</label>
+    </div>
+
+    <button class="btn-neon-large btn-with-particles" type="submit">Crear usuario</button>
+  </form>
+</div>
+{% endblock %}
