@@ -15,7 +15,7 @@
     <nav class="nav">
       <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
       {% if current_user.is_authenticated and current_user.role == 'admin' %}
-      <a href="{{ url_for('register') }}" class="nav-link">Crear usuario</a>
+      
       <a href="{{ url_for('export_csv') }}" class="nav-link">Exportar CSV</a>
       {% endif %}
       {% if current_user.is_authenticated %}
@@ -28,3 +28,4 @@
   </main>
 </body>
 </html>
+
